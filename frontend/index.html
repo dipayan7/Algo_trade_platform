@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BharatTrader — Indian Market Algo Platform (NSE · DhanHQ)</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <!-- TOP STICKY HEADER -->
+  <header class="topbar">
+    <div class="brand-cluster">
+      <div class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 28 28" width="26" height="26" fill="none">
+          <rect x="2" y="2" width="24" height="24" rx="7" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/>
+          <path d="M9 19V11M9 9V7M9 21v-2" stroke="var(--loss)" stroke-width="2" stroke-linecap="round"/>
+          <rect x="7" y="11" width="4" height="6" rx="1" fill="var(--loss)"/>
+          <path d="M19 18V8M19 7V6M19 22v-3" stroke="var(--profit)" stroke-width="2" stroke-linecap="round"/>
+          <rect x="17" y="8" width="4" height="8" rx="1" fill="var(--profit)"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">BharatTrader <span class="brand-tag">NSE · v2</span></div>
+        <div class="brand-sub" id="ist-clock">--:--:-- IST</div>
+      </div>
+    </div>
+
+    <div class="ticker-strip" id="ticker-strip">
+      <div class="idx-pill"><span class="idx-lbl">NIFTY 50</span> <strong id="idx-nifty">--</strong> <span id="idx-nifty-chg" class="idx-chg">--</span></div>
+      <div class="idx-pill"><span class="idx-lbl">BANK NIFTY</span> <strong id="idx-bank">--</strong> <span id="idx-bank-chg" class="idx-chg">--</span></div>
+      <div class="idx-pill"><span class="idx-lbl">INDIA VIX</span> <strong id="idx-vix">--</strong> <span id="idx-vix-chg" class="idx-chg">--</span></div>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="status-pill" id="market-status-pill">
+        <span class="dot"></span>
+        <span id="market-status-text">Checking NSE…</span>
+      </div>
+      <button class="mode-pill paper" id="mode-badge-btn" title="Switch Paper / Dhan Live in Config">
+        <span class="shield">●</span> <span id="mode-badge-text">PAPER MODE</span>
+      </button>
+      <button class="icon-btn" id="btn-sound" title="Toggle alert chime">🔔</button>
+      <button class="icon-btn" id="btn-theme" title="Toggle Light / Dark theme">◐</button>
+    </div>
+  </header>
+
+  <!-- APP SHELL -->
+  <div class="shell">
+    <!-- SIDEBAR NAVIGATION -->
+    <nav class="sidebar" aria-label="Primary">
+      <div class="nav-group-label">Trading Desk</div>
+      <button class="nav-item active" data-tab="desk">
+        <span class="nav-icon">◈</span> Live Desk &amp; Bets
+      </button>
+      <button class="nav-item" data-tab="scanner">
+        <span class="nav-icon">⌖</span> Chart Scanner
+        <span class="nav-badge" id="nav-setups-badge">0</span>
+      </button>
+      <button class="nav-item" data-tab="pipeline">
+        <span class="nav-icon">⟳</span> Time Machine &amp; Plan
+      </button>
+      <button class="nav-item" data-tab="orders">
+        <span class="nav-icon">≡</span> Bets &amp; History
+        <span class="nav-badge" id="nav-open-badge">0</span>
+      </button>
+
+      <div class="nav-group-label">Intelligence</div>
+      <button class="nav-item" data-tab="intel">
+        <span class="nav-icon">▤</span> News, Results &amp; Deals
+      </button>
+      <button class="nav-item" data-tab="alerts">
+        <span class="nav-icon">◷</span> Alerts &amp; Bells
+      </button>
+
+      <div class="nav-group-label">System</div>
+      <button class="nav-item" data-tab="config">
+        <span class="nav-icon">⚙</span> Rules &amp; Dhan API
+      </button>
+
+      <!-- SIDEBAR MINI RISK METER -->
+      <div class="sidebar-card">
+        <div class="mini-card-head">
+          <span>Daily Guardrails</span>
+          <span class="mono" id="sb-trades-count">0/3</span>
+        </div>
+        <div class="meter-label">
+          <span>Daily Loss Used</span>
+          <span class="mono" id="sb-loss-text">₹0 / ₹3,000</span>
+        </div>
+        <div class="meter-track">
+          <div class="meter-fill" id="sb-loss-fill" style="width:0%"></div>
+        </div>
+        <div class="auto-algo-box">
+          <div>
+            <div class="auto-algo-title">Auto-Paper Algo</div>
+            <div class="auto-algo-sub" id="sb-auto-status">Off · Manual approval</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-auto-algo" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="watcher-foot" id="watcher-status">Watcher: active</div>
+      </div>
+
+      <div class="disclaimer-mini">
+        Educational software · Not investment advice · Not a SEBI-registered adviser. Stay on Paper mode while testing.
+      </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+      <!-- ==================== TAB 1: LIVE DESK ==================== -->
+      <section class="tab-panel active" id="tab-desk">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">NSE INTRADAY COMMAND CENTER</div>
+            <h1>Live Desk &amp; <em>Active Bets.</em></h1>
+          </div>
+          <div class="head-actions">
+            <select id="desk-symbol-select" class="select-clean" aria-label="Select NSE symbol"></select>
+            <button class="btn secondary" id="btn-desk-refresh">↻ Refresh MTM</button>
+            <button class="btn primary" id="btn-desk-scan">⌖ Scan NSE Watchlist</button>
+          </div>
+        </div>
+
+        <!-- KPI STRIP -->
+        <div class="kpi-grid">
+          <div class="card kpi-card">
+            <div class="kpi-label">Account Equity</div>
+            <div class="kpi-value mono" id="kpi-equity">₹1,00,000</div>
+            <div class="kpi-sub" id="kpi-cash">Available Cash: ₹1,00,000</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-label">Today's Net P&amp;L</div>
+            <div class="kpi-value mono" id="kpi-pnl">₹0.00</div>
+            <div class="kpi-sub" id="kpi-pnl-split">Realized ₹0 · Open ₹0</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-label">Open Bets</div>
+            <div class="kpi-value mono" id="kpi-open">0</div>
+            <div class="kpi-sub" id="kpi-margin">Margin Used: ₹0</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-label">Win Rate &amp; Profit Factor</div>
+            <div class="kpi-value mono" id="kpi-winrate">—</div>
+            <div class="kpi-sub" id="kpi-pf">0 closed · PF —</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-label">Daily Trades</div>
+            <div class="kpi-value mono" id="kpi-trades">0 / 3</div>
+            <div class="kpi-sub" id="kpi-charges">Est. Charges: ₹0.00</div>
+          </div>
+        </div>
+
+        <!-- MAIN CHART + ACTIVE BETS -->
+        <div class="desk-grid">
+          <div class="card chart-card">
+            <div class="card-head">
+              <div>
+                <div class="chart-title-row">
+                  <strong id="desk-chart-symbol">RELIANCE</strong>
+                  <span class="chip" id="desk-chart-source">YAHOO_NSE</span>
+                  <span class="chip accent" id="desk-chart-session">Latest session</span>
+                </div>
+                <div class="chart-meta mono" id="desk-chart-ohlc">Hover chart for OHLCV &amp; VWAP</div>
+              </div>
+              <div class="btn-group">
+                <button class="pill-btn active" data-interval="5m">5m ORB</button>
+                <button class="pill-btn" data-interval="1d">Daily</button>
+                <button class="btn sm accent-outline" id="btn-send-to-pipeline">Plan Trade →</button>
+              </div>
+            </div>
+            <div class="canvas-wrap candle-wrap">
+              <canvas id="desk-candle-canvas"></canvas>
+            </div>
+            <div class="chart-legend">
+              <span><i class="lg-box or-band"></i> Opening Range</span>
+              <span><i class="lg-line vwap"></i> VWAP</span>
+              <span><i class="lg-line entry"></i> Entry</span>
+              <span><i class="lg-line stop"></i> Stop-Loss</span>
+              <span><i class="lg-line target"></i> Target</span>
+            </div>
+          </div>
+
+          <div class="card side-card">
+            <div class="card-head">
+              <div>
+                <h3>Active Bets</h3>
+                <div class="sub-muted">Live mark-to-market · Auto SL / Target / 15:15 IST</div>
+              </div>
+              <span class="chip mono" id="active-bets-count">0 open</span>
+            </div>
+            <div id="active-bets-list" class="bets-list">
+              <div class="empty-state">
+                No active bets yet. Scan NSE setups and open the <strong>Time Machine &amp; Plan</strong> tab to place your first paper bracket bet.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EQUITY CURVE + LIVE ALGO BRAIN FEED -->
+        <div class="desk-grid-2">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Equity Curve &amp; P&amp;L Graph</h3>
+                <div class="sub-muted">Cumulative paper equity after simulated Dhan MIS charges</div>
+              </div>
+              <div class="mono small-stat" id="eq-drawdown">Max DD: ₹0</div>
+            </div>
+            <div class="canvas-wrap equity-wrap">
+              <canvas id="equity-canvas"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Algo Brain Feed</h3>
+                <div class="sub-muted">Live activity across all 11 skills</div>
+              </div>
+              <button class="btn sm secondary" id="btn-refresh-feed">↻</button>
+            </div>
+            <div id="activity-feed" class="activity-feed"></div>
+          </div>
+        </div>
+
+        <!-- TOP SCANNED SETUPS STRIP -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Top Scanned NSE Setups</h3>
+              <div class="sub-muted" id="desk-scan-meta">Click any row to load its chart or run the 8-step trade pipeline</div>
+            </div>
+            <button class="btn sm secondary" data-goto="scanner">Open Full Scanner →</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="desk-top-table">
+              <thead>
+                <tr>
+                  <th>Symbol</th><th>Setup</th><th>LTP</th><th>Chg%</th><th>OR Range</th><th>RVOL</th><th>Score</th><th>Action</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: SCANNER ==================== -->
+      <section class="tab-panel" id="tab-scanner">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">SKILL 1 · /TRADER-SCANNER</div>
+            <h1>NSE Chart <em>Scanner.</em></h1>
+          </div>
+          <div class="head-actions">
+            <select id="scan-mode" class="select-clean">
+              <option value="orb">Opening-Range Breakout (5-min)</option>
+              <option value="daily">Daily Setups (20D Breakout / Bull Flag / Oversold)</option>
+            </select>
+            <select id="scan-or-mins" class="select-clean">
+              <option value="15">OR: 15 min (09:15–09:30)</option>
+              <option value="30" selected>OR: 30 min (09:15–09:45)</option>
+              <option value="45">OR: 45 min (09:15–10:00)</option>
+              <option value="60">OR: 60 min (09:15–10:15)</option>
+            </select>
+            <button class="btn primary" id="btn-run-scan">▶ Run NSE Scan</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="filter-bar">
+            <input type="text" id="scan-filter-text" class="input-clean" placeholder="Filter symbol or sector (e.g. Banking, RELIANCE)…" />
+            <div class="btn-group" id="scan-setup-filters">
+              <button class="pill-btn active" data-filter="ALL">All</button>
+              <button class="pill-btn" data-filter="ACTIONABLE">Actionable Only</button>
+              <button class="pill-btn" data-filter="LONG">Long / Buy</button>
+              <button class="pill-btn" data-filter="SHORT">Short / Breakdown</button>
+            </div>
+            <div class="scan-status mono" id="scan-meta-text">Not scanned yet</div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="scanner-table">
+              <thead>
+                <tr>
+                  <th>Symbol</th>
+                  <th>Sector</th>
+                  <th>Setup</th>
+                  <th>LTP (₹)</th>
+                  <th>Chg %</th>
+                  <th id="scan-col-range">OR Low – High</th>
+                  <th>RVOL</th>
+                  <th>Score</th>
+                  <th>Trend</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: PIPELINE & TIME MACHINE ==================== -->
+      <section class="tab-panel" id="tab-pipeline">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">SKILLS 3–8 · END-TO-END WORKFLOW</div>
+            <h1>One Trade, <em>End to End.</em></h1>
+          </div>
+          <div class="head-actions">
+            <select id="pipe-symbol" class="select-clean"></select>
+            <button class="btn primary" id="btn-run-pipeline">⟳ Run 8-Step Pipeline &amp; 10,000 Replays</button>
+          </div>
+        </div>
+
+        <!-- CONTROLS STRIP -->
+        <div class="card controls-card">
+          <div class="control-item">
+            <label>Direction</label>
+            <select id="pipe-side" class="select-clean">
+              <option value="AUTO">Auto-detect ORB</option>
+              <option value="BUY">Long (BUY)</option>
+              <option value="SELL">Short (SELL — needs config)</option>
+            </select>
+          </div>
+          <div class="control-item">
+            <label>Stop Mode</label>
+            <select id="pipe-stop-mode" class="select-clean">
+              <option value="or-mid">OR Midpoint</option>
+              <option value="or-bound">OR Low / High</option>
+              <option value="atr">1.5× ATR</option>
+              <option value="pct">0.8% Fixed</option>
+            </select>
+          </div>
+          <div class="control-item">
+            <label>Target (R-Multiple)</label>
+            <select id="pipe-target-r" class="select-clean">
+              <option value="1.0">1.0R (Conservative)</option>
+              <option value="1.5" selected>1.5R (Balanced)</option>
+              <option value="2.0">2.0R (Trend)</option>
+              <option value="2.5">2.5R (Runner)</option>
+              <option value="3.0">3.0R (Extended)</option>
+            </select>
+          </div>
+          <div class="control-item">
+            <label>Max Loss / Trade (₹)</label>
+            <input type="number" id="pipe-max-loss" class="input-clean mono" min="50" step="50" placeholder="Config default" />
+          </div>
+          <div class="control-item">
+            <label>MC Replays</label>
+            <select id="pipe-replays" class="select-clean">
+              <option value="5000">5,000</option>
+              <option value="10000" selected>10,000</option>
+              <option value="20000">20,000</option>
+            </select>
+          </div>
+          <div class="control-item">
+            <label>Seed</label>
+            <input type="number" id="pipe-seed" class="input-clean mono" value="19" />
+          </div>
+        </div>
+
+        <!-- TIME MACHINE SPOTLIGHT + FAN CHART -->
+        <div class="tm-grid">
+          <div class="card tm-summary-card">
+            <div class="card-head">
+              <div>
+                <div class="eyebrow">THE CRAZIEST ONE · /TRADER-TIMEMACHINE</div>
+                <h2 id="tm-title">The Time <em>Machine.</em></h2>
+              </div>
+              <span class="chip mono" id="tm-meta-badge">10,000 replays</span>
+            </div>
+
+            <div class="tm-bars">
+              <div class="tm-bar-row">
+                <div class="tm-bar-head"><span>Target first</span><strong class="mono text-profit" id="tm-target-pct">--%</strong></div>
+                <div class="tm-track"><div class="tm-fill profit" id="tm-target-fill" style="width:0%"></div></div>
+              </div>
+              <div class="tm-bar-row">
+                <div class="tm-bar-head"><span>Stop first</span><strong class="mono text-loss" id="tm-stop-pct">--%</strong></div>
+                <div class="tm-track"><div class="tm-fill loss" id="tm-stop-fill" style="width:0%"></div></div>
+              </div>
+              <div class="tm-bar-row">
+                <div class="tm-bar-head"><span>Still open at 15:15 IST</span><strong class="mono" id="tm-open-pct">--%</strong></div>
+                <div class="tm-track"><div class="tm-fill neutral" id="tm-open-fill" style="width:0%"></div></div>
+              </div>
+            </div>
+
+            <div class="tm-hist-box">
+              <div class="tm-hist-title" id="tm-hist-title">Same rule, past sessions</div>
+              <div class="tm-hist-pills">
+                <span class="pill-stat profit" id="tm-hist-tgt">— target</span>
+                <span class="pill-stat loss" id="tm-hist-stp">— stop</span>
+                <span class="pill-stat neutral" id="tm-hist-nei">— neither</span>
+                <span class="pill-stat info" id="tm-hist-ev">EV —</span>
+              </div>
+            </div>
+
+            <div class="verdict-banner" id="tm-verdict-banner">
+              <span class="verdict-lbl">ITS VERDICT</span>
+              <span class="verdict-highlight" id="tm-verdict-text">Run pipeline to simulate</span>
+              <p class="verdict-desc" id="tm-verdict-detail">Replays the rest of the NSE session 10,000 times from the stock's own 5-minute bars.</p>
+            </div>
+            <div class="note-muted" id="tm-disclaimer">A simulation, not a prediction. Treat the odds as a reality check, never a promise.</div>
+          </div>
+
+          <div class="card tm-fan-card">
+            <div class="card-head">
+              <div>
+                <h3>Monte Carlo Price-Path Fan Chart</h3>
+                <div class="sub-muted">30 sampled paths + P10/P50/P90 quantile bands through 15:15 IST</div>
+              </div>
+              <span class="chip mono" id="tm-ev-badge">EV: --</span>
+            </div>
+            <div class="canvas-wrap fan-wrap">
+              <canvas id="tm-fan-canvas"></canvas>
+            </div>
+            <div class="chart-legend">
+              <span><i class="lg-line entry"></i> Median (P50)</span>
+              <span><i class="lg-box fan-band"></i> P10–P90 Band</span>
+              <span><i class="lg-line target"></i> Target</span>
+              <span><i class="lg-line stop"></i> Stop-Loss</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8-STEP TIMELINE + PIPELINE CHART & ORDER TICKET -->
+        <div class="desk-grid">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>8-Step Trade Timeline</h3>
+                <div class="sub-muted">Every skill reads what the last one wrote inside <code>trader/</code></div>
+              </div>
+              <span class="chip" id="pipe-risk-pill">—</span>
+            </div>
+            <ol class="pipeline-steps" id="pipeline-steps-list">
+              <li class="empty-state">Select a stock and click <strong>Run 8-Step Pipeline</strong>.</li>
+            </ol>
+          </div>
+
+          <div class="stack-col">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Trade Plan Chart</h3>
+                  <div class="sub-muted" id="pipe-chart-sub">Entry, Stop-Loss, Target &amp; Opening Range overlay</div>
+                </div>
+              </div>
+              <div class="canvas-wrap pipe-candle-wrap">
+                <canvas id="pipe-candle-canvas"></canvas>
+              </div>
+            </div>
+
+            <div class="card ticket-card">
+              <div class="card-head">
+                <div>
+                  <h3>Broker Ticket &amp; Risk Verdict</h3>
+                  <div class="sub-muted">No order without Risk PASS + your typed YES</div>
+                </div>
+                <span class="chip" id="ticket-mode-chip">PAPER</span>
+              </div>
+              <div id="ticket-summary" class="ticket-summary">Run pipeline to generate order ticket.</div>
+              <div id="risk-checks-list" class="risk-checks"></div>
+              <div class="ticket-actions">
+                <button class="btn primary full" id="btn-open-confirm" disabled>Review &amp; Place Bracket Order →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- HISTORICAL BACKTEST SESSIONS TABLE -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Historical Session Replays</h3>
+              <div class="sub-muted">Exact past NSE sessions where this same ORB rule triggered</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="tm-hist-table">
+              <thead>
+                <tr><th>Date</th><th>Entry Time</th><th>Entry (₹)</th><th>Stop (₹)</th><th>Target (₹)</th><th>Exit (₹)</th><th>Exit Time</th><th>Outcome</th><th>R-Mult</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: BETS & HISTORY ==================== -->
+      <section class="tab-panel" id="tab-orders">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">EXECUTION &amp; P&amp;L LEDGER</div>
+            <h1>Bets, Orders &amp; <em>History.</em></h1>
+          </div>
+          <div class="head-actions">
+            <button class="btn secondary" id="btn-export-csv">↓ Export Trades CSV</button>
+            <button class="btn secondary" id="btn-orders-refresh">↻ Sync / Refresh</button>
+            <button class="btn danger-outline" id="btn-reset-paper">Reset Paper Account</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Open Positions (Paper)</h3><span class="chip mono" id="orders-open-count">0</span></div>
+          <div class="table-wrap">
+            <table class="data-table" id="positions-table">
+              <thead>
+                <tr><th>Symbol</th><th>Side</th><th>Qty</th><th>Entry</th><th>LTP</th><th>SL / Target</th><th>Unrealized P&amp;L</th><th>R-Mult</th><th>Action</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Closed Trade History (After Dhan MIS Charges)</h3><span class="chip mono" id="orders-closed-count">0</span></div>
+          <div class="table-wrap">
+            <table class="data-table" id="trades-table">
+              <thead>
+                <tr><th>Symbol</th><th>Side</th><th>Qty</th><th>Entry</th><th>Exit</th><th>Reason</th><th>Gross P&amp;L</th><th>Charges</th><th>Net P&amp;L</th><th>R</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Order Log</h3></div>
+          <div class="table-wrap">
+            <table class="data-table" id="orders-table">
+              <thead>
+                <tr><th>Order ID</th><th>Time</th><th>Mode</th><th>Purpose</th><th>Symbol</th><th>Side</th><th>Qty</th><th>Fill ₹</th><th>Status</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" id="dhan-live-orders-card">
+          <div class="card-head">
+            <div>
+              <h3>DhanHQ Live Account Snapshot</h3>
+              <div class="sub-muted">Synced directly from api.dhan.co/v2 when credentials are configured</div>
+            </div>
+            <button class="btn sm secondary" id="btn-fetch-dhan-live">Fetch Dhan Live</button>
+          </div>
+          <div id="dhan-live-content" class="sub-muted">Configure DhanHQ API keys in Rules &amp; Dhan API tab to inspect live funds, positions, and order book.</div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: NEWS, RESULTS & DEALS ==================== -->
+      <section class="tab-panel" id="tab-intel">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">SKILLS 2, 10 &amp; 11 · INDIA INTELLIGENCE</div>
+            <h1>News, Results &amp; <em>Smart Money.</em></h1>
+          </div>
+          <div class="head-actions">
+            <select id="intel-symbol" class="select-clean"></select>
+            <button class="btn primary" id="btn-load-intel">↻ Load Intel</button>
+          </div>
+        </div>
+
+        <div class="desk-grid-2">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>News &amp; Catalysts <span class="sub-badge">/trader-news</span></h3>
+                <div class="sub-muted">Google News India + Yahoo Finance, newest first</div>
+              </div>
+            </div>
+            <div id="intel-news-warning"></div>
+            <div id="intel-news-list" class="news-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Fundamentals &amp; Results <span class="sub-badge">/trader-analyst</span></h3>
+                <div class="sub-muted" id="intel-analyst-sub">Quarterly revenue &amp; net profit (₹ Cr)</div>
+              </div>
+              <span class="chip" id="intel-earn-badge">—</span>
+            </div>
+            <div class="fund-grid" id="intel-fund-grid"></div>
+            <div class="canvas-wrap qtr-wrap">
+              <canvas id="intel-qtr-canvas"></canvas>
+            </div>
+            <p class="sub-muted small-copy" id="intel-summary"></p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>NSE Bulk / Block Deals &amp; Insider Holdings <span class="sub-badge">India /trader-pelosi</span></h3>
+              <div class="sub-muted" id="intel-deals-note">Smart-money institutional &amp; promoter activity</div>
+            </div>
+            <span class="chip" id="intel-deals-source">—</span>
+          </div>
+          <div class="desk-grid-2">
+            <div class="table-wrap">
+              <table class="data-table" id="intel-deals-table">
+                <thead><tr><th>Type</th><th>Date</th><th>Symbol</th><th>Client</th><th>Side</th><th>Qty</th><th>Avg ₹</th><th>₹ Cr</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <div>
+              <div class="fund-grid compact" id="intel-ownership-kpis"></div>
+              <div class="table-wrap">
+                <table class="data-table" id="intel-holders-table">
+                  <thead><tr><th>Top Institutional Holder</th><th>Shares</th><th>% Held</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 6: ALERTS & BELLS ==================== -->
+      <section class="tab-panel" id="tab-alerts">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">SKILL 9 · /TRADER-ALERTS</div>
+            <h1>Alerts &amp; <em>Session Bells.</em></h1>
+          </div>
+        </div>
+
+        <div class="desk-grid-2">
+          <div class="card">
+            <div class="card-head"><h3>Create Price Alert</h3></div>
+            <form id="alert-form" class="alert-form">
+              <select id="alert-symbol" class="select-clean"></select>
+              <select id="alert-cond" class="select-clean">
+                <option value="ABOVE">Crosses ABOVE</option>
+                <option value="BELOW">Crosses BELOW</option>
+              </select>
+              <input type="number" id="alert-price" class="input-clean mono" step="0.05" placeholder="Target ₹" required />
+              <input type="text" id="alert-note" class="input-clean" placeholder="Optional note (e.g. OR High breakout)" />
+              <button type="submit" class="btn primary">+ Add Alert</button>
+            </form>
+            <h4 class="section-subhead">Active &amp; Past Price Alerts</h4>
+            <div id="price-alerts-list" class="alerts-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h3>NSE Session Bell Schedule (IST)</h3></div>
+            <div id="session-schedule-list" class="schedule-list"></div>
+            <h4 class="section-subhead">Fired Alerts Log</h4>
+            <div id="fired-alerts-list" class="alerts-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 7: RULES & DHAN API ==================== -->
+      <section class="tab-panel" id="tab-config">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">TRADER/CONFIG.JSON &amp; DHANHQ V2</div>
+            <h1>Rules &amp; <em>Dhan API.</em></h1>
+          </div>
+        </div>
+
+        <div class="desk-grid-2">
+          <form class="card" id="config-form">
+            <div class="card-head">
+              <div>
+                <h3>Trading &amp; Risk Rules</h3>
+                <div class="sub-muted">Every order is validated server-side against these rules</div>
+              </div>
+              <button type="submit" class="btn primary">Save Rules</button>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label>Budget (₹)</label>
+                <input type="number" id="cfg-budget" class="input-clean mono" min="1000" step="1000" />
+              </div>
+              <div class="field">
+                <label>Max Loss / Trade (₹)</label>
+                <input type="number" id="cfg-max-loss" class="input-clean mono" min="50" step="50" />
+              </div>
+              <div class="field">
+                <label>Daily Loss Limit (₹)</label>
+                <input type="number" id="cfg-daily-loss" class="input-clean mono" min="100" step="100" />
+              </div>
+              <div class="field">
+                <label>Max Capital / Trade (₹)</label>
+                <input type="number" id="cfg-max-cap" class="input-clean mono" min="1000" step="1000" />
+              </div>
+              <div class="field">
+                <label>Trades / Day Limit</label>
+                <input type="number" id="cfg-max-trades" class="input-clean mono" min="1" max="20" />
+              </div>
+              <div class="field">
+                <label>Min Reward : Risk</label>
+                <input type="number" id="cfg-min-rr" class="input-clean mono" min="0.5" max="5" step="0.1" />
+              </div>
+              <div class="field">
+                <label>Entry Window Start (IST)</label>
+                <input type="text" id="cfg-entry-start" class="input-clean mono" placeholder="09:45" />
+              </div>
+              <div class="field">
+                <label>Entry Window End (IST)</label>
+                <input type="text" id="cfg-entry-end" class="input-clean mono" placeholder="14:45" />
+              </div>
+              <div class="field">
+                <label title="Closes open MIS trades before Dhan's 15:20 auto square-off">Flat By (IST)</label>
+                <input type="text" id="cfg-flat-by" class="input-clean mono" placeholder="15:15" />
+              </div>
+              <div class="field">
+                <label>Opening Range (minutes)</label>
+                <select id="cfg-or-mins" class="select-clean">
+                  <option value="15">15 min</option>
+                  <option value="30">30 min</option>
+                  <option value="45">45 min</option>
+                  <option value="60">60 min</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="toggle-grid">
+              <label class="toggle-row">
+                <span><strong>Paper Trading Mode</strong><small>Keep ON until thoroughly tested</small></span>
+                <input type="checkbox" id="cfg-paper" />
+              </label>
+              <label class="toggle-row">
+                <span><strong>Allow Short Selling</strong><small>Intraday MIS sell setups</small></span>
+                <input type="checkbox" id="cfg-short" />
+              </label>
+              <label class="toggle-row">
+                <span><strong>Allow Intraday Leverage</strong><small>MIS margin multiplier</small></span>
+                <input type="checkbox" id="cfg-margin" />
+              </label>
+              <label class="toggle-row">
+                <span><strong>Use Dhan Super Orders</strong><small>Bracket order (Entry + SL + TGT)</small></span>
+                <input type="checkbox" id="cfg-super-order" />
+              </label>
+            </div>
+
+            <div class="field" style="margin-top:12px;">
+              <label>NSE Watchlist (comma-separated symbols)</label>
+              <textarea id="cfg-watchlist" class="input-clean mono" rows="3"></textarea>
+            </div>
+          </form>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>DhanHQ v2 Broker API</h3>
+                <div class="sub-muted">Stored locally in <code>trader/.env</code> (chmod 600). Never printed back.</div>
+              </div>
+              <span class="chip" id="dhan-status-chip">Not configured</span>
+            </div>
+
+            <div class="callout warn-callout">
+              <strong>Keys stay private &amp; local.</strong> Generate your Client ID &amp; Access Token at <em>web.dhan.co → My Profile → Access DhanHQ APIs</em>. Note: DhanHQ live order placement requires a whitelisted Static IP. Even in Live mode, every order strictly demands Risk <strong>PASS</strong> + your typed <strong>YES</strong>.
+            </div>
+
+            <form id="dhan-form" class="stack-form">
+              <div class="field">
+                <label>Dhan Client ID</label>
+                <input type="text" id="dhan-client-id" class="input-clean mono" placeholder="e.g. 1100XXXXXX" autocomplete="off" />
+                <small class="sub-muted" id="dhan-cid-saved"></small>
+              </div>
+              <div class="field">
+                <label>Dhan Access Token (JWT)</label>
+                <input type="password" id="dhan-access-token" class="input-clean mono" placeholder="Paste new token to save/rotate" autocomplete="off" />
+                <small class="sub-muted" id="dhan-tok-saved"></small>
+              </div>
+              <div class="btn-row">
+                <button type="submit" class="btn primary">Save Credentials</button>
+                <button type="button" class="btn secondary" id="btn-test-dhan">Test Connection</button>
+                <button type="button" class="btn secondary" id="btn-sync-scrips">Sync Scrip Master</button>
+              </div>
+            </form>
+
+            <div id="dhan-test-result" class="status-box" style="display:none;"></div>
+
+            <div class="info-mini-list">
+              <div><span>Scrip Master Cache:</span> <strong class="mono" id="dhan-scrip-info">—</strong></div>
+              <div><span>API Endpoint:</span> <strong class="mono">https://api.dhan.co/v2</strong></div>
+              <div><span>Order Type:</span> <strong class="mono">Super Order (Bracket) / Regular</strong></div>
+              <div><span>Exchange / Product:</span> <strong class="mono">NSE_EQ · INTRADAY</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- CONFIRM ORDER MODAL (EXPLICIT YES GATE) -->
+  <div class="modal-backdrop" id="order-modal" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow">SKILL 8 · /TRADER-BROKER</div>
+          <h2>Confirm Order Execution</h2>
+        </div>
+        <button class="icon-btn" id="btn-close-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-mode-banner" id="modal-mode-banner">PAPER ACCOUNT — ZERO REAL MONEY AT RISK</div>
+        <div class="modal-ticket" id="modal-ticket-text"></div>
+        <details class="payload-details">
+          <summary>Inspect DhanHQ v2 API JSON Payload</summary>
+          <pre id="modal-payload-pre"></pre>
+        </details>
+        <div class="yes-gate">
+          <label for="modal-yes-input">Type <strong>YES</strong> to authorize this exact bracket order:</label>
+          <input type="text" id="modal-yes-input" class="input-clean mono" placeholder="Type YES" autocomplete="off" />
+        </div>
+        <div id="modal-error" class="inline-error" style="display:none;"></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn secondary" id="btn-cancel-modal">Cancel</button>
+        <button class="btn primary" id="btn-confirm-execute" disabled>Confirm &amp; Execute Order</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-stack" id="toast-stack"></div>
+
+  <script src="/static/js/charts.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

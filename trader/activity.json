@@ -1,0 +1,238 @@
+[
+  {
+    "id": "a2f5ae8b2c",
+    "timestamp": "2026-12-21 00:45:40 IST",
+    "time": "00:45:40",
+    "skill": "BROKER",
+    "level": "success",
+    "symbol": null,
+    "message": "Synced 2,849 NSE_EQ Dhan securityIds.",
+    "meta": {}
+  },
+  {
+    "id": "f89961d915",
+    "timestamp": "2026-12-21 00:45:35 IST",
+    "time": "00:45:35",
+    "skill": "BROKER",
+    "level": "success",
+    "symbol": null,
+    "message": "Synced 2,849 NSE_EQ Dhan securityIds.",
+    "meta": {}
+  },
+  {
+    "id": "5691d18f6f",
+    "timestamp": "2026-12-21 00:45:34 IST",
+    "time": "00:45:34",
+    "skill": "BROKER",
+    "level": "success",
+    "symbol": null,
+    "message": "DhanHQ connected! Available balance: \u20b90.00",
+    "meta": {}
+  },
+  {
+    "id": "accea5de9b",
+    "timestamp": "2026-12-21 00:45:31 IST",
+    "time": "00:45:31",
+    "skill": "BROKER",
+    "level": "success",
+    "symbol": null,
+    "message": "DhanHQ connected! Available balance: \u20b90.00",
+    "meta": {}
+  },
+  {
+    "id": "4dbec4790a",
+    "timestamp": "2026-12-21 00:45:12 IST",
+    "time": "00:45:12",
+    "skill": "BROKER",
+    "level": "success",
+    "symbol": null,
+    "message": "Synced 2,849 NSE_EQ Dhan securityIds.",
+    "meta": {}
+  },
+  {
+    "id": "e2d6885db2",
+    "timestamp": "2026-12-21 00:45:09 IST",
+    "time": "00:45:09",
+    "skill": "BROKER",
+    "level": "success",
+    "symbol": null,
+    "message": "Synced 2,849 NSE_EQ Dhan securityIds.",
+    "meta": {}
+  },
+  {
+    "id": "20013cb1df",
+    "timestamp": "2026-12-21 00:45:06 IST",
+    "time": "00:45:06",
+    "skill": "BROKER",
+    "level": "info",
+    "symbol": null,
+    "message": "DhanHQ API credentials saved securely to trader/.env (chmod 600).",
+    "meta": {}
+  },
+  {
+    "id": "79c54edb67",
+    "timestamp": "2026-12-21 00:45:05 IST",
+    "time": "00:45:05",
+    "skill": "BROKER",
+    "level": "success",
+    "symbol": null,
+    "message": "DhanHQ connected! Available balance: \u20b90.00",
+    "meta": {}
+  },
+  {
+    "id": "e3def6bd1c",
+    "timestamp": "2026-12-21 00:45:03 IST",
+    "time": "00:45:03",
+    "skill": "BROKER",
+    "level": "success",
+    "symbol": null,
+    "message": "DhanHQ connected! Available balance: \u20b90.00",
+    "meta": {}
+  },
+  {
+    "id": "faef2e9816",
+    "timestamp": "2026-12-21 00:44:57 IST",
+    "time": "00:44:57",
+    "skill": "BROKER",
+    "level": "success",
+    "symbol": null,
+    "message": "DhanHQ connected! Available balance: \u20b90.00",
+    "meta": {}
+  },
+  {
+    "id": "1527bf563e",
+    "timestamp": "2026-12-21 00:42:27 IST",
+    "time": "00:42:27",
+    "skill": "CONFIG",
+    "level": "info",
+    "symbol": null,
+    "message": "Rules updated \u2014 Paper: True | Budget: \u20b9100,000 | Max Loss/Trade: \u20b91,000 | Daily Limit: \u20b93,000",
+    "meta": {}
+  },
+  {
+    "id": "c751f3dad7",
+    "timestamp": "2026-12-21 00:42:09 IST",
+    "time": "00:42:09",
+    "skill": "SCANNER",
+    "level": "signal",
+    "symbol": null,
+    "message": "Scanned 30 NSE stocks (ORB): 29 actionable setup(s) found [YAHOO_NSE].",
+    "meta": {}
+  },
+  {
+    "id": "00e6de4380",
+    "timestamp": "2026-12-21 00:41:34 IST",
+    "time": "00:41:34",
+    "skill": "TIMEMACHINE",
+    "level": "signal",
+    "symbol": "RELIANCE",
+    "message": "RELIANCE: 10,000 replays \u2192 Target 35.3% | Stop 56.0% | Open 8.7% | Verdict: Close to a coin flip (Risk: PASS)",
+    "meta": {}
+  },
+  {
+    "id": "46f249c9cd",
+    "timestamp": "2026-12-21 00:40:44 IST",
+    "time": "00:40:44",
+    "skill": "SYSTEM",
+    "level": "success",
+    "symbol": null,
+    "message": "BharatTrader NSE platform started (Paper Trading ON by default).",
+    "meta": {}
+  },
+  {
+    "id": "3def3de77a",
+    "timestamp": "2026-12-21 00:40:21 IST",
+    "time": "00:40:21",
+    "skill": "BROKER",
+    "level": "success",
+    "symbol": null,
+    "message": "Synced 2,849 NSE_EQ Dhan securityIds.",
+    "meta": {}
+  },
+  {
+    "id": "98b05a5638",
+    "timestamp": "2026-12-21 00:40:14 IST",
+    "time": "00:40:14",
+    "skill": "BROKER",
+    "level": "success",
+    "symbol": null,
+    "message": "DhanHQ connected! Available balance: \u20b90.00",
+    "meta": {}
+  },
+  {
+    "id": "8301d10781",
+    "timestamp": "2026-12-21 00:36:02 IST",
+    "time": "00:36:02",
+    "skill": "SCANNER",
+    "level": "signal",
+    "symbol": null,
+    "message": "Scanned 30 NSE stocks (ORB): 29 actionable setup(s) found [YAHOO_NSE].",
+    "meta": {}
+  },
+  {
+    "id": "73c13a6da2",
+    "timestamp": "2026-12-21 00:35:52 IST",
+    "time": "00:35:52",
+    "skill": "TIMEMACHINE",
+    "level": "signal",
+    "symbol": "RELIANCE",
+    "message": "RELIANCE: 10,000 replays \u2192 Target 35.3% | Stop 56.0% | Open 8.7% | Verdict: Close to a coin flip (Risk: PASS)",
+    "meta": {}
+  },
+  {
+    "id": "666e789b72",
+    "timestamp": "2026-12-21 00:35:41 IST",
+    "time": "00:35:41",
+    "skill": "SYSTEM",
+    "level": "success",
+    "symbol": null,
+    "message": "BharatTrader NSE platform started (Paper Trading ON by default).",
+    "meta": {}
+  },
+  {
+    "id": "6794c9814e",
+    "timestamp": "2026-12-21 00:35:33 IST",
+    "time": "00:35:33",
+    "skill": "BROKER",
+    "level": "info",
+    "symbol": null,
+    "message": "Paper account reset with \u20b9100,000.00 capital.",
+    "meta": {}
+  },
+  {
+    "id": "f137681f3c",
+    "timestamp": "2026-12-21 00:35:33 IST",
+    "time": "00:35:33",
+    "skill": "BROKER",
+    "level": "success",
+    "symbol": "TCS",
+    "message": "Closed TCS (TARGET) @ \u20b94,080.00 | Net P&L: +\u20b9372.53 (+1.81R, charges \u20b921.47)",
+    "meta": {
+      "trade_id": "TRD-944D8461",
+      "reason": "TARGET"
+    }
+  },
+  {
+    "id": "8c8de510e0",
+    "timestamp": "2026-12-21 00:35:33 IST",
+    "time": "00:35:33",
+    "skill": "BROKER",
+    "level": "success",
+    "symbol": "TCS",
+    "message": "PAPER BUY 5 TCS @ \u20b94,001.20 | SL \u20b93,960.00 | TGT \u20b94,080.00 (Max risk \u20b9206)",
+    "meta": {
+      "order_id": "PPR-A6E32467",
+      "position_id": "POS-0BCA9C80"
+    }
+  },
+  {
+    "id": "c01a74cb15",
+    "timestamp": "2026-12-21 00:35:33 IST",
+    "time": "00:35:33",
+    "skill": "BROKER",
+    "level": "info",
+    "symbol": null,
+    "message": "Paper account reset with \u20b9100,000.00 capital.",
+    "meta": {}
+  }
+]

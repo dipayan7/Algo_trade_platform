@@ -1,0 +1,167 @@
+{
+  "generated_at": "2026-12-21 00:41:34 IST",
+  "symbol": "RELIANCE",
+  "session_date": "2026-12-18",
+  "entry": {
+    "ok": true,
+    "symbol": "RELIANCE",
+    "session_date": "2026-12-18",
+    "side": "BUY",
+    "setup": "ORB_LONG",
+    "triggered": true,
+    "entry_price": 1249.6,
+    "entry_time": "10:20",
+    "entry_bar_index": 13,
+    "ltp": 1256.0,
+    "vwap": 1253.71,
+    "or_start": "09:15",
+    "or_end": "09:45",
+    "or_high": 1247.9,
+    "or_low": 1239.3,
+    "or_mid": 1243.6,
+    "or_range": 8.6,
+    "reason": "First 5-min close above opening range high (\u20b91,247.90) at 10:20 IST.",
+    "atr_5m": 1.4
+  },
+  "exit": {
+    "valid": true,
+    "errors": [],
+    "side": "BUY",
+    "entry_price": 1249.6,
+    "stop_price": 1243.6,
+    "stop_mode": "or-mid",
+    "stop_label": "Opening Range Midpoint",
+    "target_price": 1258.6,
+    "risk_per_share": 6.0,
+    "reward_per_share": 9.0,
+    "reward_to_risk": 1.5,
+    "risk_pct": 0.48,
+    "target_pct": 0.72,
+    "flat_by": "15:15"
+  },
+  "budget": {
+    "symbol": "RELIANCE",
+    "security_id": "2885",
+    "side": "BUY",
+    "quantity": 40,
+    "qty_by_risk": 166,
+    "qty_by_capital": 40,
+    "capped_by": "capital",
+    "entry_price": 1249.6,
+    "stop_price": 1243.6,
+    "target_price": 1258.6,
+    "risk_per_share": 6.0,
+    "reward_per_share": 9.0,
+    "reward_to_risk": 1.5,
+    "max_loss_limit_inr": 1000.0,
+    "loss_at_stop_inr": 240.0,
+    "profit_at_target_inr": 360.0,
+    "notional_value_inr": 49984.0,
+    "margin_required_inr": 49984.0,
+    "leverage": 1.0,
+    "charges_at_target": {
+      "brokerage": 30.1,
+      "stt": 12.59,
+      "exchange_txn": 2.98,
+      "sebi": 0.1,
+      "stamp_duty": 1.5,
+      "gst": 5.97,
+      "total": 53.24
+    },
+    "charges_at_stop": {
+      "brokerage": 29.92,
+      "stt": 12.44,
+      "exchange_txn": 2.96,
+      "sebi": 0.1,
+      "stamp_duty": 1.5,
+      "gst": 5.94,
+      "total": 52.85
+    },
+    "net_profit_at_target_inr": 306.76,
+    "net_loss_at_stop_inr": -292.85,
+    "flat_by": "15:15"
+  },
+  "risk": {
+    "verdict": "PASS",
+    "can_execute": true,
+    "mode": "PAPER",
+    "blocking_reasons": [],
+    "warnings": [],
+    "checks": [
+      {
+        "rule": "Exit Plan Geometry",
+        "passed": true,
+        "detail": "Entry / Stop / Target geometry valid.",
+        "severity": "hard"
+      },
+      {
+        "rule": "Position Size",
+        "passed": true,
+        "detail": "40 share(s) (\u20b949,984.00 notional).",
+        "severity": "hard"
+      },
+      {
+        "rule": "Max Loss / Trade",
+        "passed": true,
+        "detail": "\u20b9240.00 risk vs \u20b91,000.00 limit.",
+        "severity": "hard"
+      },
+      {
+        "rule": "Daily Loss Limit",
+        "passed": true,
+        "detail": "Today loss \u20b90.00 + new risk \u20b9240.00 vs \u20b93,000.00 cap.",
+        "severity": "hard"
+      },
+      {
+        "rule": "Trades Per Day",
+        "passed": true,
+        "detail": "0 / 3 entries used today.",
+        "severity": "hard"
+      },
+      {
+        "rule": "Reward : Risk",
+        "passed": true,
+        "detail": "1.50R vs minimum 1.00R.",
+        "severity": "hard"
+      },
+      {
+        "rule": "Short Selling Guard",
+        "passed": true,
+        "detail": "Long trade allowed.",
+        "severity": "hard"
+      },
+      {
+        "rule": "IST Entry Window",
+        "passed": true,
+        "detail": "Paper rehearsal override active (current: After Hours \u2014 Market Closed; live window 09:45\u201314:45 IST).",
+        "severity": "soft"
+      },
+      {
+        "rule": "No Duplicate Position",
+        "passed": true,
+        "detail": "No open position in RELIANCE.",
+        "severity": "hard"
+      },
+      {
+        "rule": "Available Paper Cash",
+        "passed": true,
+        "detail": "Need \u20b949,984.00 vs \u20b9100,000.00 available.",
+        "severity": "hard"
+      },
+      {
+        "rule": "Dhan Security ID",
+        "passed": true,
+        "detail": "Mapped to NSE_EQ securityId 2885.",
+        "severity": "soft"
+      }
+    ]
+  },
+  "timemachine_summary": {
+    "replays": 10000,
+    "target_first_pct": 35.3,
+    "stop_first_pct": 56.0,
+    "still_open_pct": 8.7,
+    "expected_r": -0.005,
+    "verdict": "Close to a coin flip"
+  }
+}
